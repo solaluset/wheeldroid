@@ -1,5 +1,5 @@
 diff --git a/setup.py b/setup.py
-index 0d10beb..a4b4547 100644
+index 0d10beb..bf77bc4 100644
 --- a/setup.py
 +++ b/setup.py
 @@ -28,6 +28,11 @@ MODULES_CFLAGS = shlex.split(os.getenv('UVLOOP_OPT_CFLAGS', '-O2'))
@@ -10,19 +10,10 @@ index 0d10beb..a4b4547 100644
 +HOME = pathlib.Path("../..").absolute()
 +subprocess.run([HOME / 'libs' / 'libandroid-spawn' / 'build.sh'])
 +os.environ['CFLAGS'] = f"-I{HOME / 'build' / 'libandroid-spawn'} {os.environ.get('CFLAGS', '')}"
-+os.environ['LD_LIBRARY_PATH'] = f"{HOME / 'build' / 'libandroid-spawn'}:{os.environ.get('LD_LIBRARY_PATH', '')}"
++os.environ['LDFLAGS'] = f"-L{HOME / 'build' / 'libandroid-spawn'} -landroid-spawn {os.environ.get('LDFLAGS', '')}"
  
  
  def _libuv_build_env():
-@@ -187,7 +192,7 @@ class uvloop_build_ext(build_ext):
-         j_flag = '-j{}'.format(njobs or 1)
-         c_flag = "CFLAGS={}".format(env['CFLAGS'])
-         subprocess.run(
--            ['make', j_flag, c_flag],
-+            ['make', j_flag, c_flag, f"LDFLAGS=-L{HOME / 'build' / 'libandroid-spawn'} -landroid-spawn"],
-             cwd=LIBUV_BUILD_DIR, env=env, check=True)
- 
-     def build_extensions(self):
 @@ -215,7 +220,7 @@ class uvloop_build_ext(build_ext):
          elif sys.platform.startswith('sunos'):
              self.compiler.add_library('kstat')
