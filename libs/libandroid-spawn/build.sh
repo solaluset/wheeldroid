@@ -1,6 +1,6 @@
 #!/bin/sh
 
-DEST=~/build/libandroid-spawn
+DEST=../../build/libandroid-spawn
 cd "$(dirname "$0")"
 mkdir -p "$DEST"
 
