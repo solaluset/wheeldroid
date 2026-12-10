@@ -1,17 +1,20 @@
 diff --git a/setup.py b/setup.py
-index 0d10beb..b8aac2e 100644
+index 0d10beb..d403069 100644
 --- a/setup.py
 +++ b/setup.py
-@@ -28,6 +28,8 @@ MODULES_CFLAGS = shlex.split(os.getenv('UVLOOP_OPT_CFLAGS', '-O2'))
+@@ -28,6 +28,11 @@ MODULES_CFLAGS = shlex.split(os.getenv('UVLOOP_OPT_CFLAGS', '-O2'))
  _ROOT = pathlib.Path(__file__).parent
  LIBUV_DIR = str(_ROOT / 'vendor' / 'libuv')
  LIBUV_BUILD_DIR = str(_ROOT / 'build' / 'libuv-{}'.format(MACHINE))
 +os.environ['LIBUV_CONFIGURE_HOST'] = 'aarch64-linux-android24'
-+os.environ['CFLAGS'] = os.environ.get('CFLAGS', "") + " -Wno-implicit-function-declaration"
++HOME = pathlib.Path("~").expanduser()
++subprocess.run([HOME / 'libs' / 'libandroid-spawn' / 'build.sh'])
++os.environ['CFLAGS'] = f"-I{HOME / 'build' / 'libandroid-spawn'} {os.environ.get('CFLAGS', '')}"
++os.environ['LD_LIBRARY_PATH'] = f"{HOME / 'build' / 'libandroid-spawn'}:{os.environ.get('LD_LIBRARY_PATH', '')}"
  
  
  def _libuv_build_env():
-@@ -215,8 +217,6 @@ class uvloop_build_ext(build_ext):
+@@ -215,8 +220,6 @@ class uvloop_build_ext(build_ext):
          elif sys.platform.startswith('sunos'):
              self.compiler.add_library('kstat')
  
