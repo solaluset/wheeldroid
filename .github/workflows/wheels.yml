@@ -206,10 +206,7 @@ jobs:
       && github.event.pull_request.user.login == 'dependabot[bot]'
       && github.repository == 'solaluset/wheeldroid'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-      workflow: write
+    permissions: write-all
     steps:
       - name: Enable auto-merge for Dependabot PRs
         run: gh pr merge --merge "$PR_URL"
