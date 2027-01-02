@@ -82,10 +82,10 @@
     "source": "git",
     "git-url": "https://github.com/python-pillow/Pillow",
     "git-tag-format": "{version}",
+    "update": false,
     "versions": [
       "12.3.0",
       "13.0.0",
-      "13.1.0",
     ],
   },
   "pycares": {
